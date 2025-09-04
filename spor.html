@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spor Haberleri | Cumhuriyet Haber</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #4CAF50;
+            --text-color: #333;
+            --light-bg: #f4f7f9;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        header {
+            background: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--secondary-color);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+        }
+        header h1 {
+            font-family: 'Merriweather', serif;
+            margin: 0;
+            font-size: 3em;
+            color: var(--primary-color);
+        }
+        header p {
+            margin: 5px 0 0;
+            font-size: 1.2em;
+            color: #666;
+        }
+        nav {
+            background-color: var(--primary-color);
+            text-align: center;
+            padding: 15px 0;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0 20px;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 20px auto;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        main {
+            flex: 3;
+            min-width: 0;
+        }
+        aside {
+            flex: 1;
+            min-width: 250px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        h2 {
+            font-size: 2em;
+            color: var(--primary-color);
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 10px;
+            margin-bottom: 25px;
+            font-family: 'Merriweather', serif;
+        }
+        .haber-listesi {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+        }
+        .haber-kart {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .haber-kart:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        .haber-kart img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+        .haber-icerik {
+            padding: 20px;
+        }
+        .haber-icerik h3 {
+            margin: 0 0 10px;
+            font-size: 1.4em;
+            color: var(--primary-color);
+        }
+        .haber-icerik p {
+            margin: 0;
+            font-size: 0.95em;
+            color: #7f8c8d;
+        }
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: var(--primary-color);
+            color: #ecf0f1;
+            margin-top: 30px;
+        }
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .haber-listesi {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 2.2em;
+            }
+            aside {
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Cumhuriyet Haber</h1>
+        <p>Türkiye'nin en güncel haberleri, anında ve tarafsız.</p>
+    </header>
+    <nav>
+        <a href="index.html">Güncel</a>
+        <a href="ekonomi.html">Ekonomi</a>
+        <a href="teknoloji.html">Teknoloji</a>
+        <a href="spor.html">Spor</a>
+        <a href="yasam.html">Yaşam</a>
+    </nav>
+    <div class="container">
+        <main>
+            <h2>Spor Haberleri</h2>
+            <section class="haber-listesi" id="haberler-listesi">
+                </section>
+        </main>
+        <aside>
+            <h3>Popüler Haberler</h3>
+            <ul class="populer-list">
+                <li><a href="#">Popüler Spor Haber Başlığı 1</a></li>
+                <li><a href="#">Popüler Spor Haber Başlığı 2</a></li>
+                <li><a href="#">Popüler Spor Haber Başlığı 3</a></li>
+            </ul>
+        </aside>
+    </div>
+    <footer>
+        <p>&copy; 2025 Cumhuriyet Haber. Tüm Hakları Saklıdır.</p>
+    </footer>
+    <script>
+     // Sayfanın hangi kategoriye ait olduğunu belirle
+const sayfaYolu = window.location.pathname;
+let kategori = 'general'; // NewsAPI için "genel" kategorisi yerine "general" kullanıyoruz.
+
+if (sayfaYolu.includes('ekonomi.html')) {
+    kategori = 'business'; // Ekonomi için "business"
+} else if (sayfaYolu.includes('teknoloji.html')) {
+    kategori = 'technology'; // Teknoloji için "technology"
+} else if (sayfaYolu.includes('spor.html')) {
+    kategori = 'sports'; // Spor için "sports"
+} else if (sayfaYolu.includes('yasam.html')) {
+    kategori = 'health'; // Yaşam için "health" (ya da "entertainment" gibi başka bir kategori seçilebilir)
+}
+
+// Haberleri göstereceğimiz HTML elementini seç
+const haberlerListesi = document.getElementById('haberler-listesi');
+
+// Haberleri API'den çekme fonksiyonu
+async function haberleriGetir() {
+    try {
+        // GERÇEK API BAĞLANTISI: API anahtarınız koda otomatik olarak eklendi.
+        const apiAdresi = `https://newsapi.org/v2/top-headlines?country=tr&category=${kategori}&apiKey=01d9ff3e47b6426687dbac05a1326285`;
+
+        const response = await fetch(apiAdresi);
+        
+        if (!response.ok) {
+            throw new Error(`API hatası: ${response.status}`);
+        }
+
+        const veri = await response.json();
+        const haberler = veri.articles;
+
+        // Haberleri sayfada göster
+        if (haberler.length > 0) {
+            haberlerListesi.innerHTML = ''; // Önceki içeriği temizle
+            haberler.forEach(haber => {
+                const haberKart = document.createElement('article');
+                haberKart.className = 'haber-kart';
+                
+                // Kaynak ve başlık boşsa kart oluşturma
+                if (!haber.urlToImage || !haber.title) {
+                    return;
+                }
+
+                haberKart.innerHTML = `
+                    <a href="${haber.url}" target="_blank" style="text-decoration:none; color:inherit;">
+                        <img src="${haber.urlToImage}" alt="${haber.title}">
+                        <div class="haber-icerik">
+                            <h3>${haber.title}</h3>
+                            <p>${haber.description || ''}</p>
+                        </div>
+                    </a>
+                `;
+                haberlerListesi.appendChild(haberKart);
+            });
+        } else {
+            haberlerListesi.innerHTML = `<p style="text-align:center; padding: 20px;">Bu kategoride henüz haber bulunmamaktadır.</p>`;
+        }
+
+    } catch (hata) {
+        console.error('Haberler çekilirken bir hata oluştu:', hata);
+        haberlerListesi.innerHTML = `<p style="text-align:center; padding: 20px;">Haberleri yüklerken bir sorun oluştu. Lütfen daha sonra tekrar deneyin.</p>`;
+    }
+}
+
+// Sayfa yüklendiğinde haberleri getir
+haberleriGetir();
+    </script>
+</body>
+</html>
